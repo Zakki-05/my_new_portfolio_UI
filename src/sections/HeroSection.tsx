@@ -101,9 +101,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* 3D Scene — lazy loaded, decorative */}
+      {/* 3D Scene — lazy loaded, interactive centerpiece */}
       {hasWebGL && !hasReducedMotion && (
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0 z-0 opacity-60 lg:opacity-100" aria-hidden="true">
           <Suspense fallback={null}>
             <ThreeScene />
           </Suspense>
@@ -111,12 +111,12 @@ export default function HeroSection() {
       )}
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 pointer-events-none">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl"
+          className="max-w-3xl pointer-events-auto"
         >
           {/* Availability badge */}
           <motion.div variants={itemVariants} className="mb-8">
