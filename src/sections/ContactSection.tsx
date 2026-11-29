@@ -154,10 +154,10 @@ export default function ContactSection() {
                     style={{ background: 'rgba(37,99,235,0.08)', border: '1px solid rgba(37,99,235,0.15)' }}
                     aria-label={emailCopied ? t('common.emailCopied') : t('common.copyEmail')}
                   >
-                    <Mail size={18} style={{ color: 'var(--electric-blue)' }} />
-                    <div>
+                    <Mail size={18} className="shrink-0" style={{ color: 'var(--electric-blue)' }} />
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Email</p>
-                      <p className="text-sm font-mono font-medium" style={{ color: 'var(--text-primary)' }}>
+                      <p className="text-sm font-mono font-medium break-all" style={{ color: 'var(--text-primary)' }}>
                         {profile.email}
                       </p>
                     </div>
@@ -189,10 +189,10 @@ export default function ContactSection() {
                     style={{ background: 'rgba(10,102,194,0.08)', border: '1px solid rgba(10,102,194,0.15)' }}
                     aria-label="LinkedIn profile"
                   >
-                    <Linkedin size={18} style={{ color: '#0A66C2' }} />
-                    <div>
+                    <Linkedin size={18} className="shrink-0" style={{ color: '#0A66C2' }} />
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>LinkedIn</p>
-                      <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>mohammed-zakki-adnan-p</p>
+                      <p className="text-sm font-medium break-all" style={{ color: 'var(--text-primary)' }}>mohammed-zakki-adnan-p</p>
                     </div>
                   </a>
                 </div>

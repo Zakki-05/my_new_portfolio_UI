@@ -270,8 +270,8 @@ export default function TerminalSection() {
 
             {/* Terminal body */}
             <div
-              className="p-4 overflow-y-auto font-mono text-sm"
-              style={{ height: '380px', background: '#0A0E14' }}
+              className="p-3 sm:p-4 overflow-y-auto font-mono text-xs sm:text-sm h-[320px] sm:h-[380px]"
+              style={{ background: '#0A0E14' }}
               onClick={() => inputRef.current?.focus()}
             >
               {entries.map(entry => (
@@ -301,15 +301,15 @@ export default function TerminalSection() {
               ))}
 
               {/* Input line */}
-              <div className="flex items-center gap-2 mt-2">
-                <span style={{ color: 'var(--neon-cyan)', userSelect: 'none' }}>visitor@zakki.dev:~$</span>
+              <div className="flex items-center gap-2 mt-2 min-w-0">
+                <span className="shrink-0 text-xs sm:text-sm" style={{ color: 'var(--neon-cyan)', userSelect: 'none' }}>visitor@zakki.dev:~$</span>
                 <input
                   ref={inputRef}
                   type="text"
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="flex-1 bg-transparent outline-none font-mono text-sm"
+                  className="flex-1 min-w-0 bg-transparent outline-none font-mono text-xs sm:text-sm"
                   style={{ color: 'var(--text-primary)', caretColor: 'var(--neon-cyan)' }}
                   placeholder={t('terminal.placeholder')}
                   aria-label="Terminal command input"

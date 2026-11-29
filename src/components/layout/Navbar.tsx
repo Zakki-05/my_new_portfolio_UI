@@ -84,10 +84,9 @@ export default function Navbar() {
     <header
       role="banner"
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-        isScrolled ? 'glass shadow-lg' : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 sm:px-6',
+        isScrolled ? 'glass shadow-lg py-3' : 'bg-transparent py-4 sm:py-5'
       )}
-      style={{ padding: isScrolled ? '0.75rem 1.5rem' : '1.25rem 1.5rem' }}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between" aria-label="Main navigation">
         {/* Logo */}

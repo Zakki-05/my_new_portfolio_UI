@@ -40,7 +40,7 @@ function InfoCard({ icon: Icon, label, value }: { icon: React.ElementType, label
 export default function AboutSection() {
   const { t } = useTranslation()
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [photoSrc, setPhotoSrc] = useState('/images/profile.jpg')
+  const [photoSrc, setPhotoSrc] = useState('/images/profile.png')
   const [photoFailed, setPhotoFailed] = useState(false)
 
   const containerVariants = {
@@ -85,18 +85,19 @@ export default function AboutSection() {
               <div
                 className="relative rounded-2xl overflow-hidden aspect-square max-w-sm mx-auto lg:mx-0 group"
                 style={{
-                  background: 'var(--bg-surface)',
+                  background: 'radial-gradient(circle at 50% 35%, rgba(37,99,235,0.22) 0%, rgba(139,92,246,0.12) 40%, var(--bg-surface) 80%)',
                   border: '1px solid rgba(37,99,235,0.25)',
-                  boxShadow: '0 0 40px rgba(37,99,235,0.1)',
+                  boxShadow: '0 0 40px rgba(37,99,235,0.12)',
                 }}
               >
+                <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" aria-hidden="true" />
                 {!photoFailed ? (
                   <img
                     src={photoSrc}
                     alt={`${profile.name} — Python Backend & Full Stack Developer`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="relative z-10 w-full h-full object-contain object-bottom pt-4 transition-transform duration-500 group-hover:scale-105"
                     onError={() => {
-                      if (photoSrc === '/images/profile.jpg') {
+                      if (photoSrc === '/images/profile.png') {
                         setPhotoSrc('https://github.com/Zakki-05.png')
                       } else {
                         setPhotoFailed(true)
@@ -121,17 +122,20 @@ export default function AboutSection() {
                 )}
 
                 <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{ background: 'linear-gradient(to top, rgba(5,5,8,0.8) 0%, transparent 45%)' }}
+                  className="absolute inset-0 z-10 pointer-events-none"
+                  style={{ background: 'linear-gradient(to top, rgba(5,5,8,0.85) 0%, transparent 40%)' }}
                   aria-hidden="true"
                 />
 
                 {/* Availability badge overlay */}
                 <div
-                  className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2"
+                  className="absolute bottom-4 left-4 z-30"
                   aria-live="polite"
                 >
-                  <div className="availability-badge">
+                  <div
+                    className="availability-badge backdrop-blur-md shadow-lg"
+                    style={{ background: 'rgba(5, 5, 8, 0.85)' }}
+                  >
                     <span className="dot" aria-hidden="true" />
                     <span>Open to Opportunities</span>
                   </div>

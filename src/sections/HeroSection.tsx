@@ -149,7 +149,7 @@ export default function HeroSection() {
           {/* Typed title */}
           <motion.div
             variants={itemVariants}
-            className="text-xl sm:text-2xl lg:text-3xl font-medium mb-6 h-10"
+            className="text-lg sm:text-2xl lg:text-3xl font-medium mb-6 min-h-[2.5rem]"
           >
             <TypedTitle />
           </motion.div>
@@ -164,11 +164,11 @@ export default function HeroSection() {
           </motion.p>
 
           {/* CTA buttons */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-3">
             <a
               href="#projects"
               onClick={e => { e.preventDefault(); document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="magnetic-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 hover:scale-105"
+              className="magnetic-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 hover:scale-105 w-full sm:w-auto"
               style={{
                 background: 'linear-gradient(135deg, var(--electric-blue), var(--violet))',
                 boxShadow: '0 0 20px rgba(37,99,235,0.3)',
@@ -181,7 +181,7 @@ export default function HeroSection() {
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="magnetic-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
+              className="magnetic-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 w-full sm:w-auto"
               style={{
                 background: 'rgba(255,255,255,0.03)',
                 border: '1px solid rgba(37,99,235,0.3)',
@@ -193,7 +193,7 @@ export default function HeroSection() {
 
             <button
               onClick={openChat}
-              className="magnetic-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
+              className="magnetic-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 w-full sm:w-auto"
               style={{
                 background: 'rgba(34,211,238,0.08)',
                 border: '1px solid rgba(34,211,238,0.25)',
