@@ -59,10 +59,10 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Main cursor dot */}
+      {/* Main cursor dot — desktop only */}
       <div
         ref={cursorRef}
-        className="custom-cursor"
+        className="custom-cursor hidden lg:block"
         aria-hidden="true"
         style={{
           width: '12px',
@@ -71,14 +71,17 @@ export default function CustomCursor() {
           background: 'var(--neon-cyan)',
           pointerEvents: 'none',
           position: 'fixed',
+          top: 0,
+          left: 0,
           zIndex: 9999,
           transition: 'width 0.2s, height 0.2s, background 0.2s',
           mixBlendMode: 'difference',
         }}
       />
-      {/* Trail ring */}
+      {/* Trail ring — desktop only */}
       <div
         ref={trailRef}
+        className="hidden lg:block"
         aria-hidden="true"
         style={{
           width: '40px',
@@ -87,6 +90,8 @@ export default function CustomCursor() {
           border: '1px solid rgba(34,211,238,0.3)',
           pointerEvents: 'none',
           position: 'fixed',
+          top: 0,
+          left: 0,
           zIndex: 9998,
         }}
       />
