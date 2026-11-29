@@ -66,6 +66,8 @@ export interface Education {
   current: boolean
   status: 'completed' | 'pursuing'
   description?: string
+  highlights?: string[]
+  subjects?: string[]
 }
 
 // ==================== PROJECT TYPES ====================
