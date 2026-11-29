@@ -30,6 +30,7 @@ export const config = {
   contact: {
     email: 'zakkiadnan05@gmail.com',
     phone: '+91 93429 54510',
+    web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
   },
 
   // Social links

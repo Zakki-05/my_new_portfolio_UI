@@ -42,9 +42,28 @@ export default function ContactSection() {
   })
 
   const onSubmit = async (data: ContactFormData) => {
+    // Honeypot check
+    if (data.honeypot) return
     setSubmitStatus('loading')
     try {
-      if (config.apiBaseUrl) {
+      if (config.contact.web3formsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: config.contact.web3formsKey,
+            subject: `[ZAKKI.DEV] ${data.subject}`,
+            from_name: 'ZAKKI.DEV Portfolio',
+            name: data.name,
+            email: data.email,
+            replyto: data.email,
+            inquiry_type: data.inquiryType,
+            message: data.message,
+          }),
+        })
+        const json = await res.json()
+        if (!res.ok || !json.success) throw new Error(json.message || 'Email delivery error')
+      } else if (config.apiBaseUrl) {
         const res = await fetch(`${config.apiBaseUrl}/api/v1/contact`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

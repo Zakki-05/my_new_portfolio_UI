@@ -7,7 +7,7 @@ import { Github } from '../components/common/BrandIcons'
 import { projects } from '../content/projects'
 import type { Project } from '../types'
 
-const CATEGORIES = ['All', 'Employee Management System', 'Community Platform', 'Productivity Application', 'Personal Finance', 'E-Commerce', 'Frontend Development', 'Educational Website']
+const CATEGORIES = ['All', 'Employee Management System', 'Community Platform', 'Productivity Application', 'Personal Finance', 'E-Commerce', 'Frontend Development', 'Educational Website', 'Interactive Web App']
 
 function StatusBadge({ status }: { status: Project['status'] }) {
   const { t } = useTranslation()

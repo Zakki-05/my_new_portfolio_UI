@@ -77,16 +77,7 @@ LinkedIn: ${profile.linkedin}`
       return `Resume is not currently available for download.\nContact Zakki directly: ${profile.email}`
 
     case 'neofetch':
-      return `          .---.          zakki@dev
-         /     \\         ---------
-        |       |        OS: ZAKKI.DEV Portfolio OS
-        |  Z•A  |        Shell: Interactive Terminal
-         \\  K  /         Languages: Python, JavaScript
-          |K•I|          Backend: FastAPI, Django
-          |   |          Frontend: React, Tailwind
-          '---'          Database: PostgreSQL, MySQL
-                         Uptime: Always Learning
-                         Status: Open to Opportunities ✓`
+      return '__NEOFETCH__'
 
     case 'theme':
       return `Current theme: dark\nSupported themes: dark, light, system\nUse the theme toggle in the navigation bar.`
@@ -103,6 +94,68 @@ LinkedIn: ${profile.linkedin}`
     default:
       return `Command not found: ${baseCmd}\nType 'help' for available commands.`
   }
+}
+
+function NeofetchOutput() {
+  const rows = [
+    { label: 'OS', value: 'ZAKKI.DEV Portfolio v2.0' },
+    { label: 'Role', value: 'Python Backend | Full Stack Dev' },
+    { label: 'Company', value: 'Colan Infotech Pvt. Ltd.' },
+    { label: 'Education', value: 'Online MCA @ SRMIST · BCA' },
+    { label: 'Languages', value: 'Python, TypeScript, JavaScript' },
+    { label: 'Backend', value: 'FastAPI, Django, SQLAlchemy' },
+    { label: 'Frontend', value: 'React, Tailwind CSS, Three.js' },
+    { label: 'Database', value: 'PostgreSQL, MySQL' },
+    { label: 'Location', value: 'Tamil Nadu, India' },
+    { label: 'Status', value: 'Open to Opportunities ✓', highlight: true },
+  ]
+
+  const palette = ['#1E293B', '#EF4444', '#22C55E', '#F59E0B', '#2563EB', '#8B5CF6', '#22D3EE', '#F8FAFC']
+
+  return (
+    <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-7 py-2 text-xs sm:text-sm">
+      <pre
+        className="font-mono leading-tight select-none shrink-0"
+        style={{ color: 'var(--neon-cyan)' }}
+        aria-hidden="true"
+      >
+{`  ███████╗
+  ╚════██║
+    ███╔═╝
+  ██╔══╝
+  ███████╗
+  ╚══════╝
+  ZAKKI.DEV`}
+      </pre>
+      <div className="space-y-1 min-w-0">
+        <p className="font-bold">
+          <span style={{ color: 'var(--neon-cyan)' }}>zakki</span>
+          <span style={{ color: 'var(--text-secondary)' }}>@</span>
+          <span style={{ color: 'var(--electric-blue)' }}>zakki.dev</span>
+        </p>
+        <p style={{ color: 'rgba(148,163,184,0.35)' }}>──────────────────────────</p>
+        {rows.map(row => (
+          <p key={row.label} className="leading-snug break-words">
+            <span className="font-semibold" style={{ color: 'var(--electric-blue)' }}>
+              {row.label}:
+            </span>{' '}
+            <span style={{ color: row.highlight ? '#22C55E' : 'var(--text-primary)' }}>
+              {row.value}
+            </span>
+          </p>
+        ))}
+        <div className="flex gap-1.5 pt-2" aria-hidden="true">
+          {palette.map(c => (
+            <span
+              key={c}
+              className="w-4 h-3 rounded-sm inline-block"
+              style={{ background: c }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default function TerminalSection() {
@@ -223,23 +276,27 @@ export default function TerminalSection() {
             >
               {entries.map(entry => (
                 <div key={entry.id} className="mb-2">
-                  {entry.content.split('\n').map((line, i) => (
-                    <p
-                      key={i}
-                      style={{
-                        color:
-                          entry.type === 'input' ? 'var(--neon-cyan)' :
-                          entry.type === 'error' ? '#EF4444' :
-                          'var(--text-secondary)',
-                        marginBottom: '1px',
-                        lineHeight: '1.6',
-                        whiteSpace: 'pre-wrap',
-                        wordBreak: 'break-word',
-                      }}
-                    >
-                      {line || '\u00A0'}
-                    </p>
-                  ))}
+                  {entry.content === '__NEOFETCH__' ? (
+                    <NeofetchOutput />
+                  ) : (
+                    entry.content.split('\n').map((line, i) => (
+                      <p
+                        key={i}
+                        style={{
+                          color:
+                            entry.type === 'input' ? 'var(--neon-cyan)' :
+                            entry.type === 'error' ? '#EF4444' :
+                            'var(--text-secondary)',
+                          marginBottom: '1px',
+                          lineHeight: '1.6',
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                        }}
+                      >
+                        {line || '\u00A0'}
+                      </p>
+                    ))
+                  )}
                 </div>
               ))}
 
