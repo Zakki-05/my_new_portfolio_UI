@@ -215,7 +215,7 @@ export const projects: Project[] = [
       'Question progression and scoring',
       'Responsive web interface',
     ],
-    thumbnail: '/images/projects/quizmaster-kbc.jpg',
+    thumbnail: '/images/projects/quizmaster-kbc.svg',
     order: 9,
   },
   {
@@ -238,7 +238,7 @@ export const projects: Project[] = [
       'Clean web interface',
       'Live deployment on Render',
     ],
-    thumbnail: '/images/projects/lms-books.jpg',
+    thumbnail: '/images/projects/lms-books.svg',
     order: 10,
   },
 ]
