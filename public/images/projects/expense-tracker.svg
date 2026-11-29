@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#060B10"/>
+  <rect x="28" y="28" width="584" height="304" rx="16" fill="#0C1520" stroke="#22C55E" stroke-opacity="0.28"/>
+  <!-- Chart Card -->
+  <rect x="48" y="52" width="320" height="256" rx="12" fill="#101D2C"/>
+  <rect x="68" y="72" width="110" height="12" rx="6" fill="#22C55E"/>
+  <!-- Bars -->
+  <rect x="76" y="200" width="32" height="84" rx="6" fill="#2563EB" fill-opacity="0.7"/>
+  <rect x="128" y="155" width="32" height="129" rx="6" fill="#22D3EE" fill-opacity="0.8"/>
+  <rect x="180" y="178" width="32" height="106" rx="6" fill="#8B5CF6" fill-opacity="0.75"/>
+  <rect x="232" y="125" width="32" height="159" rx="6" fill="#22C55E" fill-opacity="0.85"/>
+  <rect x="284" y="165" width="32" height="119" rx="6" fill="#2563EB" fill-opacity="0.8"/>
+  <!-- Ledger List -->
+  <rect x="388" y="52" width="204" height="256" rx="12" fill="#101D2C"/>
+  <rect x="408" y="74" width="90" height="10" rx="5" fill="#F8FAFC" fill-opacity="0.8"/>
+  <rect x="408" y="106" width="164" height="40" rx="8" fill="#16263A"/>
+  <rect x="420" y="121" width="74" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.8"/>
+  <rect x="524" y="121" width="36" height="8" rx="4" fill="#22C55E"/>
+  <rect x="408" y="158" width="164" height="40" rx="8" fill="#16263A"/>
+  <rect x="420" y="173" width="82" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.8"/>
+  <rect x="524" y="173" width="36" height="8" rx="4" fill="#F59E0B"/>
+  <rect x="408" y="210" width="164" height="40" rx="8" fill="#16263A"/>
+  <rect x="420" y="225" width="68" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.8"/>
+  <rect x="524" y="225" width="36" height="8" rx="4" fill="#22D3EE"/>
+</svg>

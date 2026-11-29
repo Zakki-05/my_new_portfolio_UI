@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050508"/>
+      <stop offset="100%" stop-color="#0B0D14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="960" cy="140" r="220" fill="#2563EB" opacity="0.12"/>
+  <circle cx="220" cy="500" r="200" fill="#8B5CF6" opacity="0.1"/>
+  <rect x="80" y="90" width="160" height="40" rx="20" fill="#2563EB" opacity="0.18" stroke="#2563EB" stroke-opacity="0.4"/>
+  <text x="160" y="116" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="18" font-weight="bold">ZAKKI.DEV</text>
+  <text x="80" y="250" fill="#F8FAFC" font-family="sans-serif" font-size="62" font-weight="bold">Mohammad Zakki Adnaan P</text>
+  <text x="80" y="320" fill="url(#accent)" font-family="sans-serif" font-size="34" font-weight="600">Python Backend Developer | Full Stack Developer</text>
+  <text x="80" y="400" fill="#94A3B8" font-family="sans-serif" font-size="24">Building practical solutions with code, curiosity, and continuous learning.</text>
+  <rect x="80" y="470" width="1040" height="3" fill="url(#accent)" opacity="0.6"/>
+  <text x="80" y="530" fill="#94A3B8" font-family="monospace" font-size="20">Python · FastAPI · Django · React · TypeScript · PostgreSQL · Three.js</text>
+</svg>

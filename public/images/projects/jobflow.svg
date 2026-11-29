@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#070913"/>
+  <rect x="28" y="28" width="584" height="304" rx="16" fill="#0D1221" stroke="#8B5CF6" stroke-opacity="0.3"/>
+  <rect x="48" y="46" width="140" height="14" rx="7" fill="#8B5CF6"/>
+  <!-- 3 Kanban Columns -->
+  <rect x="48" y="82" width="168" height="228" rx="12" fill="#11182B"/>
+  <rect x="64" y="98" width="70" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="64" y="122" width="136" height="50" rx="8" fill="#1B2540" stroke="#2563EB" stroke-opacity="0.3"/>
+  <rect x="76" y="136" width="90" height="8" rx="4" fill="#F8FAFC" fill-opacity="0.85"/>
+  <rect x="76" y="152" width="60" height="6" rx="3" fill="#22D3EE" fill-opacity="0.7"/>
+  <rect x="64" y="184" width="136" height="50" rx="8" fill="#1B2540"/>
+  <rect x="76" y="198" width="104" height="8" rx="4" fill="#F8FAFC" fill-opacity="0.75"/>
+  <rect x="76" y="214" width="52" height="6" rx="3" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <rect x="236" y="82" width="168" height="228" rx="12" fill="#11182B"/>
+  <rect x="252" y="98" width="84" height="10" rx="5" fill="#22D3EE"/>
+  <rect x="252" y="122" width="136" height="50" rx="8" fill="#1B2540" stroke="#22D3EE" stroke-opacity="0.35"/>
+  <rect x="264" y="136" width="96" height="8" rx="4" fill="#F8FAFC" fill-opacity="0.85"/>
+  <rect x="264" y="152" width="68" height="6" rx="3" fill="#8B5CF6" fill-opacity="0.8"/>
+
+  <rect x="424" y="82" width="168" height="228" rx="12" fill="#11182B"/>
+  <rect x="440" y="98" width="64" height="10" rx="5" fill="#22C55E"/>
+  <rect x="440" y="122" width="136" height="50" rx="8" fill="#1B2540" stroke="#22C55E" stroke-opacity="0.4"/>
+  <rect x="452" y="136" width="88" height="8" rx="4" fill="#F8FAFC" fill-opacity="0.85"/>
+  <rect x="452" y="152" width="54" height="6" rx="3" fill="#22C55E"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#090B14"/>
+  <rect x="28" y="28" width="584" height="304" rx="16" fill="#111629" stroke="#22D3EE" stroke-opacity="0.25"/>
+  <circle cx="430" cy="180" r="105" fill="#2563EB" fill-opacity="0.14"/>
+  <!-- Stylized Sneaker Silhouette -->
+  <path d="M260 220 C300 220 340 165 390 148 L430 175 C465 186 505 188 532 204 C540 212 536 232 518 234 L256 234 C244 234 244 220 260 220 Z" fill="#22D3EE" fill-opacity="0.85"/>
+  <path d="M254 234 L524 234 L520 248 L258 248 Z" fill="#F8FAFC" fill-opacity="0.9"/>
+  <!-- Left Copy -->
+  <rect x="64" y="96" width="110" height="14" rx="7" fill="#22D3EE"/>
+  <rect x="64" y="128" width="170" height="20" rx="6" fill="#F8FAFC" fill-opacity="0.9"/>
+  <rect x="64" y="162" width="140" height="10" rx="5" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="64" y="182" width="120" height="10" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="64" y="216" width="116" height="34" rx="10" fill="#2563EB"/>
+</svg>

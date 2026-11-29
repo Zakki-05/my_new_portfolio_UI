@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-zakki.vercel.app/sitemap.xml
+
+# Disallow admin paths (none exist, but good practice)
+Disallow: /api/
