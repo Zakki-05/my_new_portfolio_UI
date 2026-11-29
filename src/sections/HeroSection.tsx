@@ -85,7 +85,7 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-label="Hero — Introduction"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
       style={{ background: 'var(--bg-primary)' }}
     >
       {/* Background effects */}
@@ -237,7 +237,7 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="mt-8 pb-6 sm:mt-0 sm:pb-0 sm:absolute sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
