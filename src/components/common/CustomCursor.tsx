@@ -1,56 +1,72 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const trailRef = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    // Only show on desktop
-    if (window.innerWidth < 1024) return
-    if (window.matchMedia('(pointer: coarse)').matches) return
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (!canHover || window.innerWidth < 1024) return
 
-    const cursor = cursorRef.current
-    const trail = trailRef.current
-    if (!cursor || !trail) return
-
-    let mouseX = 0, mouseY = 0
-    let trailX = 0, trailY = 0
+    let mouseX = -100
+    let mouseY = -100
+    let trailX = -100
+    let trailY = -100
+    let hasMoved = false
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX
       mouseY = e.clientY
-      cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`
+      if (!hasMoved) {
+        hasMoved = true
+        trailX = mouseX
+        trailY = mouseY
+        setVisible(true)
+      }
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${mouseX - 6}px, ${mouseY - 6}px, 0)`
+      }
     }
+
+    const onMouseLeave = () => setVisible(false)
 
     const onMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest('a, button, [role="button"]')) {
-        cursor.style.width = '24px'
-        cursor.style.height = '24px'
-        cursor.style.background = 'rgba(34,211,238,0.3)'
+      if (cursorRef.current && target.closest('a, button, [role="button"]')) {
+        cursorRef.current.style.width = '24px'
+        cursorRef.current.style.height = '24px'
+        cursorRef.current.style.background = 'rgba(34,211,238,0.3)'
       }
     }
 
     const onMouseOut = () => {
-      cursor.style.width = '12px'
-      cursor.style.height = '12px'
-      cursor.style.background = 'var(--neon-cyan)'
+      if (cursorRef.current) {
+        cursorRef.current.style.width = '12px'
+        cursorRef.current.style.height = '12px'
+        cursorRef.current.style.background = 'var(--neon-cyan)'
+      }
     }
 
-    const animate = () => {
-      trailX += (mouseX - trailX) * 0.1
-      trailY += (mouseY - trailY) * 0.1
-      trail.style.transform = `translate(${trailX - 20}px, ${trailY - 20}px)`
-      requestAnimationFrame(animate)
+    let raf: number
+    const animateTrail = () => {
+      trailX += (mouseX - trailX) * 0.15
+      trailY += (mouseY - trailY) * 0.15
+      if (trailRef.current) {
+        trailRef.current.style.transform = `translate3d(${trailX - 20}px, ${trailY - 20}px, 0)`
+      }
+      raf = requestAnimationFrame(animateTrail)
     }
 
-    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    document.addEventListener('mouseleave', onMouseLeave)
     document.addEventListener('mouseover', onMouseOver)
     document.addEventListener('mouseout', onMouseOut)
-    const raf = requestAnimationFrame(animate)
+    raf = requestAnimationFrame(animateTrail)
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove)
+      document.removeEventListener('mouseleave', onMouseLeave)
       document.removeEventListener('mouseover', onMouseOver)
       document.removeEventListener('mouseout', onMouseOut)
       cancelAnimationFrame(raf)
@@ -59,7 +75,7 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Main cursor dot — desktop only */}
+      {/* Main cursor dot — desktop hover devices only */}
       <div
         ref={cursorRef}
         className="custom-cursor hidden lg:block"
@@ -74,11 +90,12 @@ export default function CustomCursor() {
           top: 0,
           left: 0,
           zIndex: 9999,
-          transition: 'width 0.2s, height 0.2s, background 0.2s',
+          opacity: visible ? 1 : 0,
+          transition: 'width 0.2s, height 0.2s, background 0.2s, opacity 0.2s',
           mixBlendMode: 'difference',
         }}
       />
-      {/* Trail ring — desktop only */}
+      {/* Trail ring — desktop hover devices only */}
       <div
         ref={trailRef}
         className="hidden lg:block"
@@ -93,6 +110,8 @@ export default function CustomCursor() {
           top: 0,
           left: 0,
           zIndex: 9998,
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 0.2s',
         }}
       />
     </>
