@@ -14,20 +14,11 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'react-vendor';
+            if (id.includes('/three/') || id.includes('\\three\\')) {
+              return 'three-core';
             }
-            if (id.includes('three') || id.includes('@react-three')) {
-              return 'three-vendor';
-            }
-            if (id.includes('framer-motion') || id.includes('gsap')) {
+            if (id.includes('/framer-motion/') || id.includes('\\framer-motion\\') || id.includes('/gsap/') || id.includes('\\gsap\\')) {
               return 'animation-vendor';
-            }
-            if (id.includes('@tanstack/react-query')) {
-              return 'query-vendor';
-            }
-            if (id.includes('i18next')) {
-              return 'i18n-vendor';
             }
           }
         },
@@ -35,7 +26,7 @@ export default defineConfig({
     },
     sourcemap: false,
     minify: 'esbuild',
-    target: 'es2018',
+    target: 'es2020',
   },
   optimizeDeps: {
     include: ['three', '@react-three/fiber', '@react-three/drei'],
