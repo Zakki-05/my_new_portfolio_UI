@@ -7,7 +7,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     if (import.meta.env.PROD) {
       navigator.serviceWorker
-        .register('/sw.js')
+        .register('/sw.js', { updateViaCache: 'none' })
         .catch(() => {/* SW registration failed gracefully */})
     } else {
       navigator.serviceWorker.getRegistrations().then((regs) => {

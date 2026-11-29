@@ -103,7 +103,7 @@ export default function HeroSection() {
 
       {/* 3D Scene — lazy loaded, interactive centerpiece */}
       {hasWebGL && !hasReducedMotion && (
-        <div className="absolute inset-0 z-0 opacity-60 lg:opacity-100" aria-hidden="true">
+        <div className="absolute inset-0 z-0 opacity-35 lg:opacity-100" aria-hidden="true">
           <Suspense fallback={null}>
             <ThreeScene />
           </Suspense>
