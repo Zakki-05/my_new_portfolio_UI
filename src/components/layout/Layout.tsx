@@ -22,10 +22,10 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className={resolvedTheme === 'dark' ? 'dark' : 'light'} style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', minHeight: '100vh' }}>
-      {/* Skip to content */}
+      {/* Skip to content — visible only on keyboard Tab focus */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-4 focus-visible:z-[100] focus-visible:px-4 focus-visible:py-2 focus-visible:rounded-lg focus-visible:text-sm focus-visible:font-semibold focus-visible:shadow-xl"
         style={{ background: 'var(--electric-blue)', color: 'white' }}
       >
         Skip to main content

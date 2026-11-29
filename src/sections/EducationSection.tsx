@@ -8,7 +8,7 @@ import { education } from '../content/profile/education'
 
 function EducationCard({ edu, index }: { edu: typeof education[0]; index: number }) {
   const { t } = useTranslation()
-  const [expanded, setExpanded] = useState(index === 0)
+  const [expanded, setExpanded] = useState(false)
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 })
 
   return (

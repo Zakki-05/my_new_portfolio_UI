@@ -8,7 +8,7 @@ import { experiences } from '../content/profile/experience'
 
 function ExperienceCard({ exp, index }: { exp: typeof experiences[0]; index: number }) {
   const { t } = useTranslation()
-  const [expanded, setExpanded] = useState(index === 0)
+  const [expanded, setExpanded] = useState(false)
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 })
 
   const isInternship = exp.type === 'internship'
